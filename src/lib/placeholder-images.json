@@ -1,0 +1,34 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-traffic",
+      "description": "Smart city traffic visualization with urban light trails",
+      "imageUrl": "https://picsum.photos/seed/smartcity-traffic/1920/1080",
+      "imageHint": "urban traffic"
+    },
+    {
+      "id": "cctv-feed-1",
+      "description": "CCTV view of a busy intersection",
+      "imageUrl": "https://picsum.photos/seed/cctv1/640/480",
+      "imageHint": "street cctv"
+    },
+    {
+      "id": "cctv-feed-2",
+      "description": "Highway traffic flow",
+      "imageUrl": "https://picsum.photos/seed/cctv2/640/480",
+      "imageHint": "highway traffic"
+    },
+    {
+      "id": "violation-evidence",
+      "description": "Vehicle lane violation capture",
+      "imageUrl": "https://picsum.photos/seed/violation/400/300",
+      "imageHint": "car violation"
+    },
+    {
+      "id": "school-zone",
+      "description": "School crossing area",
+      "imageUrl": "https://picsum.photos/seed/school/600/400",
+      "imageHint": "school street"
+    }
+  ]
+}

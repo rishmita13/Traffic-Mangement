@@ -1,0 +1,432 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 15% 13%;
+    --foreground: 0 0% 98%;
+    --card: 250 15% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 250 15% 13%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 258 85% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 15% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 250 15% 20%;
+    --muted-foreground: 250 10% 70%;
+    --accent: 180 100% 75%;
+    --accent-foreground: 250 15% 13%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 250 15% 22%;
+    --input: 250 15% 22%;
+    --ring: 258 85% 56%;
+    --radius: 0.75rem;
+    --chart-1: 258 85% 56%;
+    --chart-2: 180 100% 75%;
+    --chart-3: 280 65% 60%;
+    --chart-4: 160 60% 45%;
+    --chart-5: 30 80% 55%;
+
+    /* Enhanced Mobility UI Variables */
+    --mobility-primary: #8b5cf6;
+    --primary-glow: rgba(139, 92, 246, 0.6);
+    --traffic-red: #ef4444;
+    --traffic-yellow: #eab308;
+    --traffic-green: #22c55e;
+    --road-dark: #0f172a;
+    --road-line: #475569;
+    --car-glow: rgba(255, 255, 255, 0.1);
+    --neon-blue: #06b6d4;
+    --glass-bg: rgba(15, 23, 42, 0.8);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    background: var(--road-dark);
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    @apply antialiased;
+  }
+}
+
+/* Animated Road Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 100px,
+      rgba(71, 85, 105, 0.1) 100px,
+      rgba(71, 85, 105, 0.1) 102px
+    );
+  pointer-events: none;
+  z-index: 0;
+  animation: roadLines 20s linear infinite;
+}
+
+@keyframes roadLines {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(102px); }
+}
+
+/* Moving Cars Background Animation */
+body::after {
+  content: '';
+  position: fixed;
+  top: 20%;
+  left: -200px;
+  width: 100px;
+  height: 40px;
+  background: linear-gradient(90deg, transparent 0%, rgba(139, 92, 246, 0.3) 50%, transparent 100%);
+  border-radius: 20px;
+  box-shadow: 0 0 30px var(--primary-glow);
+  animation: carMove1 15s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes carMove1 {
+  0% { transform: translateX(-200px) translateY(0); }
+  25% { transform: translateX(25vw) translateY(50px); }
+  50% { transform: translateX(50vw) translateY(0); }
+  75% { transform: translateX(75vw) translateY(-30px); }
+  100% { transform: translateX(calc(100vw + 200px)) translateY(0); }
+}
+
+/* Header Styles */
+.mobility-header {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, var(--traffic-red), var(--traffic-yellow), var(--traffic-green)) 1;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Logo with Traffic Light Effect */
+.mobility-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+  position: relative;
+}
+
+.logo-box {
+  width: 40px;
+  height: 48px;
+  background: #1e293b;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.traffic-light-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.traffic-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #334155;
+  transition: all 0.3s ease;
+}
+
+.traffic-dot:nth-child(1) { background: var(--traffic-red); box-shadow: 0 0 10px var(--traffic-red); animation: trafficPulse 3s ease-in-out infinite; }
+.traffic-dot:nth-child(2) { background: var(--traffic-yellow); box-shadow: 0 0 10px var(--traffic-yellow); animation: trafficPulse 3s ease-in-out infinite 1s; }
+.traffic-dot:nth-child(3) { background: var(--traffic-green); box-shadow: 0 0 10px var(--traffic-green); animation: trafficPulse 3s ease-in-out infinite 2s; }
+
+@keyframes trafficPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Navigation Links */
+.nav-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--traffic-red), var(--traffic-yellow), var(--traffic-green));
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.nav-links a:hover::after {
+  width: 80%;
+}
+
+.driver-access-btn-styled {
+  background: linear-gradient(135deg, var(--mobility-primary) 0%, #6d28d9 100%) !important;
+  color: white !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 20px var(--primary-glow) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+}
+
+/* Hero Section */
+.hero-section-styled {
+  position: relative;
+  padding: 8rem 2rem 4rem;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 100%);
+  overflow: hidden;
+}
+
+.hero-title-styled {
+  font-size: 4rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title-styled span {
+  background: linear-gradient(135deg, #fff 0%, var(--mobility-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+
+/* Stats Section */
+.stats-grid-styled {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-card-styled {
+  background: var(--glass-bg);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card-styled::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--traffic-red), var(--traffic-yellow), var(--traffic-green));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.stat-card-styled:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-card-styled:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+}
+
+.stat-value-styled {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--mobility-primary) 0%, var(--neon-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.stat-light-styled {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--traffic-green);
+  box-shadow: 0 0 10px var(--traffic-green);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Solutions Grid */
+.solutions-grid-styled {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.solution-card-styled {
+  background: var(--glass-bg);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.solution-card-styled:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(139, 92, 246, 0.4);
+  border-color: var(--mobility-primary);
+}
+
+.solution-icon-styled {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--mobility-primary) 0%, var(--neon-blue) 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+  box-shadow: 0 0 30px var(--primary-glow);
+  position: relative;
+  z-index: 1;
+}
+
+/* Side Traffic Lights */
+.traffic-light-side-styled {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 160px;
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  border: 2px solid #334155;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.traffic-light-side-styled:hover {
+  opacity: 1;
+}
+
+.traffic-light-side-styled.left { left: 1rem; }
+.traffic-light-side-styled.right { right: 1rem; }
+
+.signal-styled {
+  width: 100%;
+  height: 40px;
+  border-radius: 50%;
+  background: #334155;
+}
+
+.signal-styled.red { background: var(--traffic-red); box-shadow: 0 0 15px var(--traffic-red); animation: signalPulse 2s ease-in-out infinite; }
+.signal-styled.yellow { background: var(--traffic-yellow); box-shadow: 0 0 15px var(--traffic-yellow); }
+.signal-styled.green { background: var(--traffic-green); box-shadow: 0 0 15px var(--traffic-green); }
+
+@keyframes signalPulse {
+  0%, 100% { box-shadow: 0 0 15px var(--traffic-red); }
+  50% { box-shadow: 0 0 30px var(--traffic-red); }
+}
+
+/* Road Divider */
+.road-divider-styled {
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--road-line) 0px,
+    var(--road-line) 40px,
+    transparent 40px,
+    transparent 80px
+  );
+  max-width: 1200px;
+  margin: 4rem auto;
+  position: relative;
+}
+
+/* Intersection Grid */
+.intersection-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  opacity: 0.3;
+}
